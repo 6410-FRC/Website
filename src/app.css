@@ -54,8 +54,6 @@ p:last-child { margin-bottom: 0; }
 ol, ul { margin: 0; padding: 0; list-style: none; }
 
 .container { width: min(100% - 2 * var(--gutter), var(--container)); max-width: none; margin-inline: auto; } /* max-width: none cancels Tailwind's built-in .container breakpoints */
-.skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 100; padding: .7rem 1rem; border-radius: var(--radius); background: var(--navy); color: var(--white); font-weight: 600; transform: translateY(-180%); }
-.skip-link:focus { transform: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* Type helpers -------------------------------------------------------------- */

@@ -29,7 +29,6 @@
 
 <svelte:document {onkeydown} {onclick} />
 
-<a class="skip-link" href="#main">{t.skip}</a>
 {#if settings.announcement}
 	<div class="announcement">
 		<div class="container">
