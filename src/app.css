@@ -97,7 +97,13 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-name { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
 .brand-num { color: var(--gold-deep); font-weight: 600; }
-.brand-school { color: var(--muted); font-size: .72rem; font-weight: 500; }
+.brand-school {
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 500;
+    text-align: left;
+    transform: translateX(3px);
+}
 .site-nav { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .8rem; border-radius: 6px; color: var(--slate); font-size: .95rem; font-weight: 500; text-decoration: none; transition: color var(--fast), background-color var(--fast); }
 .site-nav a:hover { color: var(--navy); background: var(--gray); }
