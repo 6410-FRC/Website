@@ -102,7 +102,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
     font-size: .72rem;
     font-weight: 500;
     text-align: left;
-    transform: translateX(3px);
+    transform: translateX(0.1875rem);
 }
 .site-nav { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .8rem; border-radius: 6px; color: var(--slate); font-size: .95rem; font-weight: 500; text-decoration: none; transition: color var(--fast), background-color var(--fast); }
