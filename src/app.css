@@ -31,6 +31,12 @@
   --container: 100rem;
   --radius: 8px;
   --fast: 150ms;
+
+  /* Chromebook scale unit, used by the header and the home page hero in place of rem.
+     The design is laid out for a 1280px-wide screen (a typical Chromebook). --u is 16px up to 1280px,
+     then grows in exact proportion to the screen width (24px at 1920px, 32px at 2560px), so on a bigger
+     monitor those parts look the same as on the Chromebook, just larger: same line breaks, same proportions. */
+  --u: max(1rem, 1.25vw);
 }
 
 * { box-sizing: border-box; }
@@ -38,7 +44,7 @@
    Everything sized in rem (type, spacing, --container) scales with it, so the layout keeps
    the same proportions on a laptop, a 1080p monitor, and a 1440p/4K monitor. */
 html { font-size: clamp(1rem, 0.679rem + 0.357vw, 1.25rem); }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--white); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(5 * var(--u)); background: var(--white); } /* clears the sticky header (4.5 × --u tall) */
 body { margin: 0; color: var(--ink); background: var(--white); font: 400 1.05rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -85,32 +91,34 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 
 /* Header -------------------------------------------------------------------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--line); }
+/* Sized in --u (see :root) so the header scales with the hero on wide screens. */
 .header-inner {
-    padding-inline: clamp(1rem, 1.5vw, 1.5rem);
-    min-height: 4.5rem;
+    padding-inline: clamp(var(--u), 1.5vw, calc(1.5 * var(--u)));
+    min-height: calc(4.5 * var(--u));
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2vw, 1rem);
+    gap: var(--u);
 }
-.brand { display: flex; align-items: center; gap: .7rem; color: var(--navy); text-decoration: none; white-space: nowrap; }
-.brand-mark { width: 2.4rem; height: 2.4rem; flex: none; }
+.brand { display: flex; align-items: center; gap: calc(.7 * var(--u)); color: var(--navy); text-decoration: none; white-space: nowrap; }
+.brand-mark { width: calc(2.4 * var(--u)); height: calc(2.4 * var(--u)); flex: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-name { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
+.brand-name { font-size: calc(1.25 * var(--u)); font-weight: 700; letter-spacing: -.01em; }
 .brand-num { color: var(--gold-deep); font-weight: 600; }
 .brand-school {
     color: var(--muted);
-    font-size: .72rem;
+    font-size: calc(.72 * var(--u));
     font-weight: 500;
     text-align: left;
-    transform: translateX(0.1875rem);
+    transform: translateX(calc(.1875 * var(--u)));
 }
-.site-nav { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
-.site-nav a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .8rem; border-radius: 6px; color: var(--slate); font-size: .95rem; font-weight: 500; text-decoration: none; transition: color var(--fast), background-color var(--fast); }
+.site-nav { display: flex; align-items: center; gap: calc(.25 * var(--u)); margin-left: auto; }
+.site-nav a { display: inline-flex; align-items: center; min-height: calc(2.5 * var(--u)); padding: 0 calc(.8 * var(--u)); border-radius: 6px; color: var(--slate); font-size: calc(.95 * var(--u)); font-weight: 500; text-decoration: none; transition: color var(--fast), background-color var(--fast); }
 .site-nav a:hover { color: var(--navy); background: var(--gray); }
 .site-nav a.active { color: var(--navy); font-weight: 600; box-shadow: inset 0 -2px 0 var(--gold); border-radius: 0; }
 .site-nav .nav-lang { display: none; }
-.header-actions { display: flex; align-items: center; gap: .75rem; }
-.lang { padding: .4rem .7rem; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--slate); font-size: .85rem; font-weight: 600; text-decoration: none; transition: color var(--fast), border-color var(--fast); }
+.header-actions { display: flex; align-items: center; gap: calc(.75 * var(--u)); }
+.header-actions .button-small { min-height: calc(2.5 * var(--u)); padding: calc(.45 * var(--u)) var(--u); font-size: calc(.9 * var(--u)); }
+.lang { padding: calc(.4 * var(--u)) calc(.7 * var(--u)); border: 1px solid var(--line-strong); border-radius: 6px; color: var(--slate); font-size: calc(.85 * var(--u)); font-weight: 600; text-decoration: none; transition: color var(--fast), border-color var(--fast); }
 .lang:hover { color: var(--navy); border-color: var(--navy); }
 .menu-toggle { display: none; align-items: center; gap: .55rem; min-height: 44px; padding: .4rem .75rem; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--white); color: var(--navy); font: 600 .9rem var(--sans); cursor: pointer; }
 .menu-toggle i { position: relative; display: block; width: 1.1rem; height: 2px; background: currentColor; }
@@ -142,12 +150,17 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .section-title.row h2 { margin-bottom: 0; }
 
 /* Hero ---------------------------------------------------------------------- */
-.hero { padding-block: clamp(3rem, 6vw, 5rem); background: var(--white); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.hero h1 { font-size: clamp(2.8rem, 6vw, 4.5rem); line-height: 1.05; }
+/* Sized in --u (see :root) so the hero looks the same on every desktop screen, just larger on bigger ones. */
+.hero { padding-block: clamp(calc(3 * var(--u)), 6vw, calc(5 * var(--u))); background: var(--white); }
+.hero .container { width: min(100% - 2 * clamp(calc(1.25 * var(--u)), 3vw, calc(2.75 * var(--u))), calc(100 * var(--u))); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(calc(2 * var(--u)), 5vw, calc(4.5 * var(--u))); align-items: center; }
+.hero .kicker { margin-bottom: calc(.6 * var(--u)); font-size: calc(.9 * var(--u)); }
+.hero h1 { font-size: clamp(calc(2.8 * var(--u)), 6vw, calc(4.5 * var(--u))); line-height: 1.05; }
 .hero h1 span { color: var(--gold-deep); }
-.hero-tagline { margin: 1rem 0 .75rem; color: var(--navy); font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 600; line-height: 1.35; }
-.hero-lead { max-width: 36rem; color: var(--slate); font-size: 1.05rem; }
+.hero-tagline { margin: var(--u) 0 calc(.75 * var(--u)); color: var(--navy); font-size: clamp(calc(1.15 * var(--u)), 1.8vw, calc(1.4 * var(--u))); font-weight: 600; line-height: 1.35; }
+.hero-lead { max-width: calc(36 * var(--u)); margin-bottom: var(--u); color: var(--slate); font-size: calc(1.05 * var(--u)); }
+.hero .button-row { gap: calc(.75 * var(--u)) var(--u); margin-top: calc(1.5 * var(--u)); }
+.hero .button { min-height: calc(2.9 * var(--u)); gap: calc(.5 * var(--u)); padding: calc(.65 * var(--u)) calc(1.4 * var(--u)); font-size: calc(.98 * var(--u)); }
 
 /* Split sections ------------------------------------------------------------ */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
